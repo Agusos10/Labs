@@ -2,7 +2,7 @@
 
 Documented IT and security lab write-ups: guided certification labs and custom home lab builds. Each lab follows the same structure: objective, execution methodology, enterprise remediation.
 
-## Guided Labs
+## Completed Labs
 
 | Lab | Focus |
 |---|---|
