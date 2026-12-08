@@ -36,12 +36,6 @@ Documented IT and security lab write-ups: completed certification labs and custo
 | [Windows Server 2019 Gap Analysis with Microsoft Policy Analyzer](./Completed_Labs/Windows_Server_2019_Gap_Analysis) | Compared a Windows Server 2019 host's live security configuration against Microsoft's official security baseline to find drift from the intended hardened state. |
 | [Incident Detection with Wazuh: Logon Attacks and Log Clearing](./Completed_Labs/Wazuh_Logon_Attack_And_Log_Clearing_Detection) | Simulated password guessing, admin share access and log clearing against a domain controller, traced each in Wazuh, and caught a misattributed ATT&CK technique. |
 
-## SOC Case Reports
-
-| Case | Title | Verdict | Tools | ATT&CK |
-|---|---|---|---|---|
-| [IR-2026-001](./01-alert-triage-and-siem/ir-2026-001-wazuh-password-guessing) | Domain admin password guessing and log clearing (lab simulation) | True Positive | Wazuh, Hydra | T1110.001, T1021.002, T1685.005 |
-
 ## Repository Structure
 
 ```

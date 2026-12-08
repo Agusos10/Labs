@@ -8,6 +8,8 @@
 ## Scenario & Objective
 Simulated password guessing, administrative share access and event log clearing against a domain controller, then located the resulting Wazuh alerts to exercise the detection phase of incident response.
 
+**SOC case report:** [IR-2026-001](../../01-alert-triage-and-siem/ir-2026-001-wazuh-password-guessing/README.md) covers the same lab as an incident report.
+
 ## Environment
 | Host | OS | Role |
 |------|----|------|
