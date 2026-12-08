@@ -35,6 +35,7 @@ Documented IT and security lab write-ups: completed certification labs and custo
 | [Directive Control: Deploying a Windows Logon Warning Banner via PowerShell](./Completed_Labs/Windows_Logon_Warning_Banner) | Added a legal "Authorized Use Only" banner that every user has to acknowledge before signing in, giving notice of the Acceptable Use Policy (AUP) and making consent to monitoring explicit. |
 | [Windows Server 2019 Gap Analysis with Microsoft Policy Analyzer](./Completed_Labs/Windows_Server_2019_Gap_Analysis) | Compared a Windows Server 2019 host's live security configuration against Microsoft's official security baseline to find drift from the intended hardened state. |
 | [Incident Detection with Wazuh: Logon Attacks and Log Clearing](./Completed_Labs/Wazuh_Logon_Attack_And_Log_Clearing_Detection) | Simulated password guessing, admin share access and log clearing against a domain controller, traced each in Wazuh, and caught a misattributed ATT&CK technique. |
+| [Digital Forensics: Hidden Partitions, Deleted Files and Damaged Drive Images](./Completed_Labs/Digital_Forensics_Drive_Image_Recovery) | Analyzed raw drive images with The Sleuth Kit and TestDisk to find a hidden partition, recover deleted files and regain access to a damaged file system. |
 
 ## Repository Structure
 
