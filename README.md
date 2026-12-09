@@ -36,6 +36,8 @@ Documented IT and security lab write-ups: completed certification labs and custo
 | [Windows Server 2019 Gap Analysis with Microsoft Policy Analyzer](./Completed_Labs/Windows_Server_2019_Gap_Analysis) | Compared a Windows Server 2019 host's live security configuration against Microsoft's official security baseline to find drift from the intended hardened state. |
 | [Incident Detection with Wazuh: Logon Attacks and Log Clearing](./Completed_Labs/Wazuh_Logon_Attack_And_Log_Clearing_Detection) | Simulated password guessing, admin share access and log clearing against a domain controller, traced each in Wazuh, and caught a misattributed ATT&CK technique. |
 | [Digital Forensics: Hidden Partitions, Deleted Files and Damaged Drive Images](./Completed_Labs/Digital_Forensics_Drive_Image_Recovery) | Analyzed raw drive images with The Sleuth Kit and TestDisk to find a hidden partition, recover deleted files and regain access to a damaged file system. |
+| [Network Sniffing: Packet Capture, Display Filters and Stream Reconstruction with Wireshark](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) | Captured live traffic with Wireshark, isolated frames with display filters, and rebuilt a TCP and an HTTP conversation to show what a network sniffer exposes in plaintext traffic. |
+| [Root Cause Analysis: From a Wazuh Audit-Policy Alert to an Insider Credential Capture](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering) | Traced a Wazuh alert about removed audit policies on a domain controller through Event Viewer, a phishing email, a rogue proxy, firewall logs and a packet capture to the insider who captured a plaintext administrator login. |
 
 ## Repository Structure
 
