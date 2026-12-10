@@ -5,7 +5,7 @@
 **Hands-on security engineering, documented like real work.**<br>
 Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 
-![Labs](https://img.shields.io/badge/Labs-33-0A66C2?style=for-the-badge)
+![Labs](https://img.shields.io/badge/Labs-34-0A66C2?style=for-the-badge)
 ![Case Reports](https://img.shields.io/badge/IR_Case_Reports-3-B91C1C?style=for-the-badge)
 ![Domains](https://img.shields.io/badge/Domains-8-6D28D9?style=for-the-badge)
 
@@ -45,6 +45,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 | [Auditing File Deletions](./Completed_Labs/Windows_File_Deletion_Auditing) | Object access auditing so every folder deletion logs the user and object. | Windows Auditing |
 | [DNS Filtering and Threat-Feed Automation](./Completed_Labs/DNS_Filtering_Threat_Feed_Automation) | Found a beaconing IoC in DNS, then automated a threat-feed blocklist. | DNS, Threat Intel |
 | [Network Sniffing with Wireshark](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) | Display filters and TCP/HTTP stream rebuilds expose plaintext traffic. | Wireshark |
+| [Malware Triage: Joe Sandbox and VirusTotal](./Completed_Labs/Malware_Analysis_Joe_Sandbox_VirusTotal) | Sandbox ATT&CK reports, plus URL and hash lookups that avoid uploading confidential files. | Joe Sandbox, VirusTotal |
 
 <a id="forensics"></a>
 ## 🔬 Forensics, Recovery & Data Lifecycle
@@ -156,4 +157,4 @@ Labs/
 
 ## 🛠️ Skills & Technologies
 
-AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege
+AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege
