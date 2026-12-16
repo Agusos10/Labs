@@ -5,8 +5,8 @@
 **Hands-on security engineering, documented like real work.**<br>
 Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 
-![Labs](https://img.shields.io/badge/Labs-34-0A66C2?style=for-the-badge)
-![Case Reports](https://img.shields.io/badge/IR_Case_Reports-3-B91C1C?style=for-the-badge)
+![Labs](https://img.shields.io/badge/Labs-35-0A66C2?style=for-the-badge)
+![Case Reports](https://img.shields.io/badge/IR_Case_Reports-4-B91C1C?style=for-the-badge)
 ![Domains](https://img.shields.io/badge/Domains-8-6D28D9?style=for-the-badge)
 
 [☁️ Cloud](#cloud) · [📡 Detection & SOC](#detection) · [🔬 Forensics](#forensics) · [🎯 Attack Surface](#attack-surface) · [⚔️ Offensive](#offensive) · [🧱 Hardening](#hardening) · [🔑 Identity](#identity) · [🔐 Crypto](#crypto) · [🗂️ Case Reports](#cases) · [🧰 By Tool](#by-tool)
@@ -46,6 +46,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 | [DNS Filtering and Threat-Feed Automation](./Completed_Labs/DNS_Filtering_Threat_Feed_Automation) | Found a beaconing IoC in DNS, then automated a threat-feed blocklist. | DNS, Threat Intel |
 | [Network Sniffing with Wireshark](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) | Display filters and TCP/HTTP stream rebuilds expose plaintext traffic. | Wireshark |
 | [Malware Triage: Joe Sandbox and VirusTotal](./Completed_Labs/Malware_Analysis_Joe_Sandbox_VirusTotal) | Sandbox ATT&CK reports, plus URL and hash lookups that avoid uploading confidential files. | Joe Sandbox, VirusTotal |
+| [Incident Response Playbook: High CPU](./Completed_Labs/Incident_Response_Playbook_High_CPU) | SOAR offline: found, killed, hashed and quarantined a rogue process by hand. | PowerShell, MetaDefender, Samba |
 
 <a id="forensics"></a>
 ## 🔬 Forensics, Recovery & Data Lifecycle
@@ -120,6 +121,7 @@ Full BLUF-style incident reports built from lab investigations.
 | [IR-2026-001](./01-alert-triage-and-siem/ir-2026-001-wazuh-password-guessing) | Domain Administrator Password Guessing and Log Clearing | Alert Triage & SIEM |
 | [IR-2026-002](./04-dfir-endpoint-forensics/ir-2026-002-drive-image-recovery) | Hidden Partition, Deleted Files and Damaged Drive Image | DFIR & Endpoint Forensics |
 | [IR-2026-003](./01-alert-triage-and-siem/ir-2026-003-insider-audit-policy-tampering) | Insider Credential Capture and Audit Policy Tampering on a DC | Alert Triage & SIEM |
+| [IR-2026-004](./01-alert-triage-and-siem/ir-2026-004-high-cpu-playbook) | High CPU Consumption by an Unexpected Process While SOAR Was Offline | Alert Triage & SIEM |
 
 <a id="by-tool"></a>
 ## 🧰 Find by Tool
@@ -129,7 +131,7 @@ Full BLUF-style incident reports built from lab investigations.
 - **Wireshark:** [Sniffing](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) · [IPsec VPN](./Completed_Labs/IPsec_VPN_Tunnel_Wireshark_Verification) · [Insider RCA](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering)
 - **Nmap:** [External](./Completed_Labs/External_Attack_Surface_Nmap_Scan) · [Guest Network](./Completed_Labs/Guest_Network_Attack_Surface_Scan) · [Internal](./Completed_Labs/Internal_Network_Segmentation_Assessment)
 - **Metasploit / SET:** [Spear Phishing](./Completed_Labs/Spear_Phishing_Payload_Social_Engineering_Toolkit) · [Meterpreter](./Completed_Labs/Reverse_Shell_Post_Exploitation_Meterpreter)
-- **PowerShell:** [File Integrity](./Completed_Labs/File_Integrity_Corrective_Control_PowerShell) · [Logon Banner](./Completed_Labs/Windows_Logon_Warning_Banner) · [Containers](./Completed_Labs/Windows_Containers_Docker_Security)
+- **PowerShell:** [File Integrity](./Completed_Labs/File_Integrity_Corrective_Control_PowerShell) · [Logon Banner](./Completed_Labs/Windows_Logon_Warning_Banner) · [Containers](./Completed_Labs/Windows_Containers_Docker_Security) · [IR Playbook](./Completed_Labs/Incident_Response_Playbook_High_CPU)
 - **Group Policy:** [AD GPO](./Completed_Labs/Active_Directory_Group_Policy_Management) · [Event Forwarding](./Completed_Labs/Centralized_Logging_Windows_Event_Forwarding)
 - **Forensics (Sleuth Kit / TestDisk):** [Drive Image Recovery](./Completed_Labs/Digital_Forensics_Drive_Image_Recovery)
 - **Greenbone / OpenVAS:** [Credentialed Scan](./Completed_Labs/Credentialed_Vulnerability_Scan_Greenbone)
@@ -157,4 +159,4 @@ Labs/
 
 ## 🛠️ Skills & Technologies
 
-AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege
+AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege, Incident Response Playbooks, SOAR, MetaDefender, Samba, Evidence Quarantine
