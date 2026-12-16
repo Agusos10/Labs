@@ -5,7 +5,7 @@
 **Hands-on security engineering, documented like real work.**<br>
 Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 
-![Labs](https://img.shields.io/badge/Labs-35-0A66C2?style=for-the-badge)
+![Labs](https://img.shields.io/badge/Labs-36-0A66C2?style=for-the-badge)
 ![Case Reports](https://img.shields.io/badge/IR_Case_Reports-4-B91C1C?style=for-the-badge)
 ![Domains](https://img.shields.io/badge/Domains-8-6D28D9?style=for-the-badge)
 
@@ -90,6 +90,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 | [Security Baselines: SANS, CIS, SCAP](./Completed_Labs/Security_Baselines_Policies_Benchmarks) | Where authoritative baselines come from and how to scope your own. | CIS, NIST NCP |
 | [Logon Warning Banner via PowerShell](./Completed_Labs/Windows_Logon_Warning_Banner) | "Authorized Use Only" banner making AUP consent explicit. | PowerShell |
 | [Windows Containers: Docker Hardening](./Completed_Labs/Windows_Containers_Docker_Security) | Inspected container isolation and hardened before production. | Docker, PowerShell |
+| [AppLocker: Path and Hash Deny Rules](./Completed_Labs/AppLocker_Application_Deny_Rules) | Blocked Registry Editor by path and Firefox by file hash, then verified both. | AppLocker, Group Policy |
 
 <a id="identity"></a>
 ## 🔑 Identity & Access Control
@@ -131,8 +132,8 @@ Full BLUF-style incident reports built from lab investigations.
 - **Wireshark:** [Sniffing](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) · [IPsec VPN](./Completed_Labs/IPsec_VPN_Tunnel_Wireshark_Verification) · [Insider RCA](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering)
 - **Nmap:** [External](./Completed_Labs/External_Attack_Surface_Nmap_Scan) · [Guest Network](./Completed_Labs/Guest_Network_Attack_Surface_Scan) · [Internal](./Completed_Labs/Internal_Network_Segmentation_Assessment)
 - **Metasploit / SET:** [Spear Phishing](./Completed_Labs/Spear_Phishing_Payload_Social_Engineering_Toolkit) · [Meterpreter](./Completed_Labs/Reverse_Shell_Post_Exploitation_Meterpreter)
-- **PowerShell:** [File Integrity](./Completed_Labs/File_Integrity_Corrective_Control_PowerShell) · [Logon Banner](./Completed_Labs/Windows_Logon_Warning_Banner) · [Containers](./Completed_Labs/Windows_Containers_Docker_Security) · [IR Playbook](./Completed_Labs/Incident_Response_Playbook_High_CPU)
-- **Group Policy:** [AD GPO](./Completed_Labs/Active_Directory_Group_Policy_Management) · [Event Forwarding](./Completed_Labs/Centralized_Logging_Windows_Event_Forwarding)
+- **PowerShell:** [File Integrity](./Completed_Labs/File_Integrity_Corrective_Control_PowerShell) · [Logon Banner](./Completed_Labs/Windows_Logon_Warning_Banner) · [Containers](./Completed_Labs/Windows_Containers_Docker_Security) · [IR Playbook](./Completed_Labs/Incident_Response_Playbook_High_CPU) · [AppLocker](./Completed_Labs/AppLocker_Application_Deny_Rules)
+- **Group Policy:** [AD GPO](./Completed_Labs/Active_Directory_Group_Policy_Management) · [Event Forwarding](./Completed_Labs/Centralized_Logging_Windows_Event_Forwarding) · [AppLocker](./Completed_Labs/AppLocker_Application_Deny_Rules)
 - **Forensics (Sleuth Kit / TestDisk):** [Drive Image Recovery](./Completed_Labs/Digital_Forensics_Drive_Image_Recovery)
 - **Greenbone / OpenVAS:** [Credentialed Scan](./Completed_Labs/Credentialed_Vulnerability_Scan_Greenbone)
 - **John the Ripper:** [Hashing & Cracking](./Completed_Labs/Hashing_Salting_Password_Cracking)
@@ -159,4 +160,4 @@ Labs/
 
 ## 🛠️ Skills & Technologies
 
-AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege, Incident Response Playbooks, SOAR, MetaDefender, Samba, Evidence Quarantine
+AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege, Incident Response Playbooks, SOAR, MetaDefender, Samba, Evidence Quarantine, Application Control, AppLocker
