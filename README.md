@@ -5,7 +5,7 @@
 **Hands-on security engineering, documented like real work.**<br>
 Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 
-![Labs](https://img.shields.io/badge/Labs-36-0A66C2?style=for-the-badge)
+![Labs](https://img.shields.io/badge/Labs-37-0A66C2?style=for-the-badge)
 ![Case Reports](https://img.shields.io/badge/IR_Case_Reports-4-B91C1C?style=for-the-badge)
 ![Domains](https://img.shields.io/badge/Domains-8-6D28D9?style=for-the-badge)
 
@@ -46,6 +46,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 | [DNS Filtering and Threat-Feed Automation](./Completed_Labs/DNS_Filtering_Threat_Feed_Automation) | Found a beaconing IoC in DNS, then automated a threat-feed blocklist. | DNS, Threat Intel |
 | [Network Sniffing with Wireshark](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) | Display filters and TCP/HTTP stream rebuilds expose plaintext traffic. | Wireshark |
 | [Malware Triage: Joe Sandbox and VirusTotal](./Completed_Labs/Malware_Analysis_Joe_Sandbox_VirusTotal) | Sandbox ATT&CK reports, plus URL and hash lookups that avoid uploading confidential files. | Joe Sandbox, VirusTotal |
+| [Threat-Feed Automation with Bash](./Completed_Labs/Threat_Feed_Automation_Bash_IPTables) | Scheduled scripts that block bad IP ranges and remove files matching known-bad hashes. | Bash, iptables, cron |
 | [Incident Response Playbook: High CPU](./Completed_Labs/Incident_Response_Playbook_High_CPU) | SOAR offline: found, killed, hashed and quarantined a rogue process by hand. | PowerShell, MetaDefender, Samba |
 
 <a id="forensics"></a>
@@ -160,4 +161,4 @@ Labs/
 
 ## 🛠️ Skills & Technologies
 
-AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege, Incident Response Playbooks, SOAR, MetaDefender, Samba, Evidence Quarantine, Application Control, AppLocker
+AWS (IAM, KMS, EC2, DynamoDB), Wazuh, SIEM, Windows Event Forwarding, Wireshark, Nmap, Greenbone/OpenVAS, Metasploit, Social-Engineering Toolkit, SQL Injection, John the Ripper, The Sleuth Kit, Digital Forensics, Incident Response, Root Cause Analysis, MITRE ATT&CK, Malware Analysis, Joe Sandbox, VirusTotal, Active Directory, Group Policy, PowerShell, Windows Server, Linux, Docker, IPsec, EFS, NTFS/SMB Permissions, CIS Benchmarks, NIST SP 800-63B, Security Baselines, System Hardening, Least Privilege, Incident Response Playbooks, SOAR, MetaDefender, Samba, Evidence Quarantine, Bash Scripting, Security Automation, iptables, cron, Indicators of Compromise, Application Control, AppLocker
