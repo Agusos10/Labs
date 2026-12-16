@@ -5,8 +5,6 @@
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 **Event Viewer (DNS Client logging)** · **nslookup / dig** · **cron**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Investigated suspicious outbound DNS activity to find a beaconing Indicator of Compromise, then automated a threat-feed-driven DNS blocklist and performed authoritative DNS reconnaissance.
 

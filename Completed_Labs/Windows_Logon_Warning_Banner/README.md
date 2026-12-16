@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Windows Registry**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Added a legal "Authorized Use Only" banner that every user has to acknowledge before signing in, giving notice of the Acceptable Use Policy (AUP) and making consent to monitoring explicit.
 
@@ -28,7 +26,6 @@ The banner text covers authorized use only, AUP acknowledgement, consequences of
 
 ### Phase 2: Test the control
 - Signed out and sent Ctrl+Alt+Delete. The **Authorized Use Only** banner was shown and had to be acknowledged with **OK** before the credential prompt appeared.
-
 
 ## Finding (RCA)
 - **Symptom:** The `New-ItemProperty` commands returned no output, so nothing showed whether the banner was set.

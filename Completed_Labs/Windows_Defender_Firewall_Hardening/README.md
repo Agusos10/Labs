@@ -3,8 +3,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Windows Defender Firewall with Advanced Security** · **ICMP** · **SMB**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Hardened a Windows host to meet two policy requirements using firewall rules: block ICMP echo (ping) responses on the domain controller, and stop a client from hosting file shares. Tested before and after each change.
 
@@ -32,7 +30,6 @@ Hardened a Windows host to meet two policy requirements using firewall rules: bl
 
 - On PC10: shared `C:\LABFILES`, confirmed access from DC10.
 - Set **File and Printer Sharing (SMB-In)** rules for **Domain** and **Private** profiles to **Enabled + Block the connection**.
-
 
 ## Finding (RCA)
 - **Symptom:** DC10 answered pings and PC10 served SMB shares, both against the hardening policy.

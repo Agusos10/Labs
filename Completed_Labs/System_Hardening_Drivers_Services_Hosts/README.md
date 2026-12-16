@@ -4,8 +4,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **Device Manager** · **Roles and Features** · **/etc/hosts**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Applied the core hardening principle — remove what isn't needed, update what is — across drivers, software/services, and name resolution on Windows and Linux hosts.
 
@@ -41,7 +39,6 @@ wget juiceshop.local              # downloads index.html from the redirected ser
 | False/dead IP (or 127.0.0.1) | **Blocks** the FQDN |
 | Functional wrong IP | **Redirects** to a different working site |
 | Correct IP | Normal resolution |
-
 
 ## Finding (RCA)
 - **Symptom:** A device/driver (or planted driver) needs to be gone for good, and `juiceshop.local` resolved despite DNS.

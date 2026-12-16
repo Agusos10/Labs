@@ -3,15 +3,13 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **EFS / NTFS** · **cipher** · **Local Security Policy**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Protected individual files with Windows EFS and proved that a pre-configured Data Recovery Agent can restore access after a user loses their EFS key, while a password reset cannot.
 
 ## Environment
 | Host | OS | Notes |
 |------|----|-------|
-| PC10 | Windows Server 2019 | Removed from the domain to a stand-alone system for this lab |
+| PC10 | Windows Server 2019 | Removed from the domain to a stand-alone system |
 
 | Account | Role |
 |---------|------|
@@ -46,7 +44,6 @@ cipher /d Mar-Security.txt                     :: decrypt one back
 cipher /d Jan-Security.txt   :: succeeds only after the DRA private key is imported
 ```
 - Decrypted `Feb-Security.txt` via the GUI. Confirmed as Pat (new password) that all files were readable again.
-
 
 ## Finding (RCA)
 - **Symptom:** The DRA's first `cipher /d` attempt failed even though Admin was the designated recovery agent.

@@ -4,8 +4,6 @@
 ![Active Directory](https://img.shields.io/badge/Active_Directory-0078D6?style=for-the-badge&logo=microsoft&logoColor=white)
 **Group Policy Management** · **gpresult / RSoP**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Used Active Directory Group Policy to enforce security configuration on a sales division: built an OU, linked a GPO, pushed an account-lockout policy and a managed folder, verified application, and deployed logon/logoff scripts.
 
@@ -41,7 +39,6 @@ echo \\DC10\scripts\logoff.txt > c:\scripts\scriptlogoff.cmd
 - GPO → User Config → Windows Settings → **Scripts (Logon/Logoff)** → added `\\DC10\scripts\scriptlogon.cmd` and `scriptlogoff.cmd` (UNC paths).
 - Enabled "Display instructions in logoff scripts as they run."
 - Rebooted PC10, signed in as Dani: logon script displayed; sign-out ran the logoff script.
-
 
 ## Finding (RCA)
 - **Symptom:** As Dani, `gpresult /r` showed only USER SETTINGS, no COMPUTER SETTINGS.

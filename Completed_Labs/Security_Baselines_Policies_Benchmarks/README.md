@@ -3,8 +3,6 @@
 ![CIS](https://img.shields.io/badge/CIS_Benchmarks-1D3A5F?style=for-the-badge&logo=cisco&logoColor=white)
 **SANS** · **NIST National Checklist Program** · **SCAP**
 
-> Guided research lab, completed in a CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Researched where authoritative security baselines come from: evaluated SANS policy templates, CIS configuration benchmarks, and the NIST National Checklist Program for SCAP-compatible baselines, to inform building and scoping Structureality's own standards.
 
@@ -28,7 +26,6 @@ Researched where authoritative security baselines come from: evaluated SANS poli
 | SANS | Policy templates | Written governance to tailor |
 | CIS Benchmarks | Config guides | Hardening settings per platform |
 | NIST NCP / SCAP | Automatable checklists | Machine-verified compliance |
-
 
 ## Finding (RCA)
 - **Symptom:** The organization lacks policies and hardened baselines in several areas.

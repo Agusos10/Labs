@@ -4,12 +4,10 @@
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 **Wazuh** · **Windows Event Viewer** · **OPNsense**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment. The scenario is a recorded simulation, not a real incident.
-
 ## Scenario & Objective
 The SOC reported that auditing policies on domain controller DC10 had changed. Investigated the alert across five systems to find the root cause, the account behind it and how that account's credentials were obtained.
 
-**SOC case report:** [IR-2026-003](../../01-alert-triage-and-siem/ir-2026-003-insider-audit-policy-tampering/README.md) covers the same lab as an incident report, with the hypothesis matrix, timeline and evidence gaps.
+**SOC case report:** [IR-2026-003](../../01-alert-triage-and-siem/ir-2026-003-insider-audit-policy-tampering/README.md) covers the same work as an incident report, with the hypothesis matrix, timeline and evidence gaps.
 
 ## Environment
 | Host | OS / Platform | Address | Role in the investigation |
@@ -35,7 +33,7 @@ auditpol /get /category:*
 The policy shows No Auditing. In Event Viewer, Wazuh's record IDs matched an event 4719 (audit policy changed) and a 4624 with Logon Type 10 (RemoteInteractive, meaning Remote Desktop).
 
 ### Phase 3: Pivot to MS10
-Searching the Security log around 5:55 PM lab time found an event 4648 (logon with explicit credentials) that names `dylan`, a standard HR user, as the initiator. A 4624 showed `dylan` logged on at 17:48:14. The lab's badge records place `dylan` in the data center at 17:32 and none for `jaime`.
+Searching the Security log around 5:55 PM local time found an event 4648 (logon with explicit credentials) that names `dylan`, a standard HR user, as the initiator. A 4624 showed `dylan` logged on at 17:48:14. The badge records place `dylan` in the data center at 17:32 and none for `jaime`.
 
 ### Phase 4: Find the entry point on PC10
 `jaime`'s inbox held one phishing message with a download link and a link to a Juice Shop website. A downloaded batch script sat in `C:\Users\jaime\Downloads` and had pointed Firefox's proxy at MS10.
@@ -45,7 +43,7 @@ cd c:\ && dir /s proxyset.bat
 ```
 
 ### Phase 5: Confirm the proxy path on the firewall
-In OPNsense Live View, filtered on the Juice Shop address and then on each source. PC10 made no direct connection, while MS10 made several on port 80 (plaintext HTTP). The firewall logs UTC, which is lab time plus 7 hours.
+In OPNsense Live View, filtered on the Juice Shop address and then on each source. PC10 made no direct connection, while MS10 made several on port 80 (plaintext HTTP). The firewall logs UTC, which is local time plus 7 hours.
 
 ### Phase 6: Recover the stolen credential on MS10
 ```text

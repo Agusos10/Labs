@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **chmod** · **icacls** · **PowerShell SMB** · **Effective Access**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Applied least-privilege access control across platforms: fixed over-permissive Linux file permissions, managed Windows NTFS permissions, read Effective Access, and set SMB share permissions.
 
@@ -48,7 +46,6 @@ Get-SmbShareAccess -Name "LABFILES"
 Grant-SmbShareAccess -Name "LABFILES" -AccountName "dylan" -AccessRight Change
 Revoke-SmbShareAccess -Name "LABFILES" -AccountName "dylan"
 ```
-
 
 ## Finding (RCA)
 - **Symptom:** Removing dylan's explicit NTFS entry did not necessarily remove dylan's access.

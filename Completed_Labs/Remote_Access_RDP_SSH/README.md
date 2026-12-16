@@ -4,8 +4,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **RDP** · **OpenSSH** · **PuTTY**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Configured and tested two remote-access methods: Windows Remote Desktop between two servers, and SSH from Windows to Linux using both a GUI client (PuTTY) and the CLI.
 
@@ -39,7 +37,6 @@ ssh root@10.1.16.66            :: accept host key on first connect
 touch ~/.hushlogin            :: suppress the login banner
 ssh root@10.1.16.66            :: banner now suppressed
 ```
-
 
 ## Finding (RCA)
 - **Symptom:** `grep PasswordAuthentication` returned a line starting with `#`, suggesting password auth was not set.

@@ -4,8 +4,6 @@
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 **IPSec** · **Local Security Policy** · **ISAKMP / ESP**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Built host-to-host IPSec transport-mode policies between two Windows servers, then used Wireshark to prove that in-scope traffic became encrypted while out-of-scope traffic stayed in cleartext.
 
@@ -24,7 +22,7 @@ Built host-to-host IPSec transport-mode policies between two Windows servers, th
 ### Phase 2: Define IPSec policies (Local Security Policy → IP Security Policies)
 - **PC10 — "attempt":** filter = any↔any (mirrored), action **Negotiate security**, Integrity + encryption, **allow unsecured fallback**, preshared key `Password!Password!`.
 - **PC20 — "required":** same filter, action **Negotiate security**, Integrity + encryption, **do not allow unsecured communications**, same preshared key.
-- IPSec security methods: **permit**, **block**, **negotiate**. This lab uses negotiate with differing fallback settings.
+- IPSec security methods: **permit**, **block**, **negotiate**. This setup uses negotiate with differing fallback settings.
 
 ### Phase 3: Capture before vs after
 - **Before assigning policies:** Wireshark showed HTTP in cleartext (200 OK) and plaintext ICMP echo request/reply between PC10 and PC20.
@@ -36,7 +34,6 @@ Built host-to-host IPSec transport-mode policies between two Windows servers, th
 | `http` | DVWA traffic still cleartext (not in IPSec scope path) |
 | `isakmp and (ip.addr==10.1.24.101 and ip.addr==10.1.24.102)` | ISAKMP packets → key negotiation occurring |
 | `esp and (ip.addr==10.1.24.101 and ip.addr==10.1.24.102)` | **ESP** packets → encrypted tunnel established |
-
 
 ## Finding (RCA)
 - **Symptom:** After enabling IPSec, the PC10↔PC20 pings still succeeded but no longer appeared as readable ICMP in Wireshark.

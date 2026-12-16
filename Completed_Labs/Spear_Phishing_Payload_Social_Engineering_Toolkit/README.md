@@ -4,8 +4,6 @@
 ![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white)
 **SET** · **Meterpreter** · **Apache**
 
-> Guided **offensive-security** lab, completed in an isolated virtualized CompTIA Security+ lab environment. For authorized training only.
-
 ## Scenario & Objective
 Built an authorized spear-phishing attack chain against a simulated employee: generate a reverse-shell payload, host it, and send a spoofed email that lures the target into running it. The point is to understand the attacker workflow so it can be defended against.
 
@@ -37,7 +35,6 @@ service apache2 start                        # serve it from the Kali web server
 - **Spoofed From:** `support@structurealty.com` ("Support Department") — a **typosquatted** domain missing the "i" in *structureality*.
 - Flagged **high priority**, HTML body with a download link to `http://10.1.16.66/acctupd.zip` and the urgency lure *"Otherwise, your certs will automatically expire!"*
 - SET reported the email sent.
-
 
 ## Attacker Techniques Demonstrated
 | Technique | Role in the attack |

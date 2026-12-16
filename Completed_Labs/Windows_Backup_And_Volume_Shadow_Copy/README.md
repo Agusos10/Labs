@@ -3,8 +3,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Windows Server Backup** · **VSS** · **diskpart**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Built data resilience on a Windows host: provisioned backup media, ran a Windows Server Backup, restored from it, and used Volume Shadow Copy Service (VSS) to roll a modified file back to a previous version.
 
@@ -39,7 +37,6 @@ wmic shadowcopy call create Volume=c:    :: force an immediate shadow copy
 ```
 - Edited `C:\Users\Public\document04.txt` (added first line `changed`).
 - Right-click file → **Restore previous versions** → selected the pre-edit version → Restore. Confirmed the first line was no longer `changed`.
-
 
 ## Finding (RCA)
 - **Symptom:** VSS did not reliably hold a previous version when relying on its automatic behavior.

@@ -4,8 +4,6 @@
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 **Windows Event Collector / Forwarding** · **Group Policy (WinRM)** · **Windows Defender Firewall**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Configured collector-initiated centralized logging so a domain controller pulls Windows event logs from a member server over WinRM, wiring up Group Policy, firewall rules, group membership, and an Event Viewer subscription.
 

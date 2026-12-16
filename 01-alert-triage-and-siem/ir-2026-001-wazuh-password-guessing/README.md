@@ -1,22 +1,19 @@
-# IR-2026-001: Domain Administrator Password Guessing and Log Clearing (Lab Simulation)
+# IR-2026-001: Domain Administrator Password Guessing and Log Clearing
 
 Wazuh · Hydra · Windows Server 2019 · Kali Linux
 
-## 1. Document Control & Lab Attribution
+## 1. Document Control
 
 | Document ID | Version | Date (UTC) | Analyst | TLP | Frameworks |
 |---|---|---|---|---|---|
 | IR-2026-001 | v1.0 | 2026-12-08 | SOC Analyst Candidate | TLP:CLEAR | NIST SP 800-61r3 · SANS PICERL · MITRE ATT&CK v20.1 |
-
-**Environment:** Guided attack simulation in a virtualized CompTIA Security+ lab. The analyst ran both the attack steps and the alert review. This was not a real incident.
-**Source:** [CompTIA](https://www.comptia.org) Security+ lab "Incident Response: Detection". Challenge answers withheld per platform rules.
 
 ## 2. Executive Summary (BLUF)
 
 > [!IMPORTANT]
 > **Verdict:** True Positive — P1 (domain administrator on a domain controller) | **Confidence:** High
 
-Password guessing over RDP obtained the domain administrator password on lab domain controller DC10. Wazuh detected the failures and the successful logon, but tagged the success as Pass the Hash, which the evidence refutes. The same account then opened the `C$` administrative share, and the DC10 Security log was later cleared. Analyst recommends resetting the account, restricting RDP and SMB to the domain controller, and forwarding logs off-host.
+Password guessing over RDP obtained the domain administrator password on domain controller DC10. Wazuh detected the failures and the successful logon, but tagged the success as Pass the Hash, which the evidence refutes. The same account then opened the `C$` administrative share, and the DC10 Security log was later cleared. Analyst recommends resetting the account, restricting RDP and SMB to the domain controller, and forwarding logs off-host.
 
 ## 3. Environment & Telemetry Examined
 
@@ -45,7 +42,7 @@ flowchart LR
 
 ## 5. Partitioned Attack Timeline
 
-Absolute times were not recorded (EG-01). Rows are in the order the lab performed them.
+Absolute times were not recorded (EG-01). Rows are in the order performed.
 
 | UTC Timestamp | Partition | Host / Source | Event ID / Artifact | Activity | ATT&CK / Phase |
 |---|---|---|---|---|---|
@@ -59,7 +56,7 @@ Absolute times were not recorded (EG-01). Rows are in the order the lab performe
 ## 6. Technical Analysis
 
 ### 6.1 Credential Access: password guessing
-Hydra recovered the administrator password from a wordlist. The lab planted the password at line 57, so success was guaranteed.
+Hydra recovered the administrator password from a wordlist. The password was planted at line 57, so success was guaranteed.
 
 ```bash
 sed '57i\REDACTED_LAB_PASSWORD' /usr/share/seclists/Passwords/500-worst-passwords.txt > passlist.txt
@@ -100,9 +97,9 @@ Wazuh still alerted on the clearing, so the action itself left evidence off the 
 
 | Gap ID | Question not answered | Technical cause | Data source / control to close it |
 |---|---|---|---|
-| EG-01 | When did each event occur, and how long did detection take? | Timestamps were not recorded during the lab | Export alerts with timestamps; synchronize hosts with NTP |
+| EG-01 | When did each event occur, and how long did detection take? | Timestamps were not recorded | Export alerts with timestamps; synchronize hosts with NTP |
 | EG-02 | Can the evidence be re-verified? | Alerts and Hydra output were not exported or hashed | Export alert JSON and terminal output; record SHA-256 |
-| EG-03 | Does the alert's source address match KALI? | The KALI address comes from the same lab environment's other exercise notes; the raw alert field was not captured | Raw event `IpAddress` field and `ip addr` output from KALI |
+| EG-03 | Does the alert's source address match KALI? | The KALI address comes from other notes on the same environment; the raw alert field was not captured | Raw event `IpAddress` field and `ip addr` output from KALI |
 | EG-04 | What was read or changed through `C$`? | No file access auditing was reviewed | Object access auditing on sensitive paths |
 
 ## 8. Defanged IOCs & Artifacts

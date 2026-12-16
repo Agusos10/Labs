@@ -3,8 +3,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **Nmap**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Scanned the company's internet-facing border firewall from a simulated internet subnet to see which services and OS details an outside attacker can find.
 
@@ -42,7 +40,6 @@ grep OS border-scan.nmap
 | HTTP | 80/tcp | Web service exposed in cleartext |
 | SSH | 22/tcp | Remote administration exposed to the internet, which needs business justification |
 | OS fingerprint | — | Lets an attacker choose OS-specific exploits |
-
 
 ## Finding (RCA)
 - **Symptom:** The border device answered on several service ports and returned an OS fingerprint to an anonymous external host.

@@ -4,8 +4,6 @@
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 **AppLocker** · **Local Security Policy**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 As a security team member at Structureality Inc., restricted which applications can run on the PC10 workstation by creating AppLocker deny rules, one based on a file path and one based on a file hash.
 

@@ -5,20 +5,18 @@
 ![IAM](https://img.shields.io/badge/AWS_IAM-DD344C?style=for-the-badge&logo=amazoniam&logoColor=white)
 **JSON Policies** · **Tag-Based Access Control**
 
-> Guided hands-on cloud project (NextWork AWS Beginners Challenge), completed Nov 2026. Built in a personal AWS Free Tier account.
-
 ## Scenario & Objective
 Acting as a DevOps engineer, scaled compute with EC2 and onboarded an intern with least-privilege access: the intern can manage the **development** instance but is blocked from **production**, enforced by a tag-conditioned IAM policy.
 
 ## Architecture
 | Resource | Name / Value | Purpose |
 |----------|--------------|---------|
-| EC2 instance (prod) | `nextwork-prod-*`, tag `Env=production` | Live environment, off-limits to intern |
-| EC2 instance (dev) | `nextwork-dev-*`, tag `Env=development` | Intern's sandbox |
-| IAM policy | `NextWorkDevEnvironmentPolicy` | Tag-scoped permissions |
-| IAM user group | `nextwork-dev-group` | Carries the policy for all interns |
-| IAM user | `nextwork-dev-*` | The intern's console login |
-| Account alias | `nextwork-alias-*` | Friendly sign-in URL |
+| EC2 instance (prod) | `prod-*`, tag `Env=production` | Live environment, off-limits to intern |
+| EC2 instance (dev) | `dev-*`, tag `Env=development` | Intern's sandbox |
+| IAM policy | `DevEnvironmentPolicy` | Tag-scoped permissions |
+| IAM user group | `dev-group` | Carries the policy for all interns |
+| IAM user | `dev-*` | The intern's console login |
+| Account alias | `alias-*` | Friendly sign-in URL |
 
 ## Execution Methodology
 
@@ -44,7 +42,7 @@ Acting as a DevOps engineer, scaled compute with EC2 and onboarded an intern wit
 
 ### Phase 3: Account alias and identities
 - Created an **account alias** for a human-friendly sign-in URL (`https://<alias>.signin.aws.amazon.com/console/`).
-- Created `nextwork-dev-group`, attached `NextWorkDevEnvironmentPolicy`, then created the intern **IAM user** and added it to the group (permissions managed at the group, not per user).
+- Created `dev-group`, attached `DevEnvironmentPolicy`, then created the intern **IAM user** and added it to the group (permissions managed at the group, not per user).
 
 ### Phase 4: Test the intern's access
 - Signed in as the intern user and confirmed scoped access: actions on the **dev** instance succeed; the same actions on the **prod** instance are denied.
@@ -64,8 +62,8 @@ Acting as a DevOps engineer, scaled compute with EC2 and onboarded an intern wit
 - Use **tag-based (ABAC) policies** so access scales with environment labels instead of hardcoded resource IDs.
 - Keep the explicit **Deny on tag mutation** — without it, tag conditions are trivially bypassed by re-tagging.
 - Manage permissions through **groups**, not individual users, for consistency as the team grows.
-- In production, require **new password at first sign-in** and enforce **MFA** (this lab unchecked that only for learning).
-- Prefer **SSH key pairs** for real instances (this lab skipped them for scope); never leave management-only access unplanned.
+- In production, require **new password at first sign-in** and enforce **MFA** (unchecked here that only for learning).
+- Prefer **SSH key pairs** for real instances (skipped here for scope); never leave management-only access unplanned.
 - Apply least privilege everywhere; grant `Describe*` read access deliberately since the console depends on it.
 
 ## Lessons Learned

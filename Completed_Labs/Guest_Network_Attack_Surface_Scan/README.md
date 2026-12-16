@@ -3,8 +3,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **Nmap** · **DHCP**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Placed an attacker workstation on the visitor (guest) network to check whether guests can reach company infrastructure, and found the firewall's management interface exposed.
 
@@ -35,7 +33,6 @@ grep OS guest-scan.nmap
 | 80/tcp | Firewall web management | ❌ Should not be reachable from guest |
 | 443/tcp | Firewall web management | ❌ Should not be reachable from guest |
 | 8000/tcp | Firewall web management | ❌ Should not be reachable from guest |
-
 
 ## Finding (RCA)
 - **Symptom:** A guest-network host could reach the company firewall on ports 80, 443 and 8000.

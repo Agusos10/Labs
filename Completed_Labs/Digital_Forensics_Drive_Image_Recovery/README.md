@@ -3,12 +3,10 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **The Sleuth Kit** · **TestDisk** · **FAT16 / NTFS**
 
-> Guided **digital forensics** lab, completed in a virtualized CompTIA Security+ lab environment using public [Digital Forensics Tool Testing](http://dftt.sourceforge.net/) images. No real incident evidence was involved.
-
 ## Scenario & Objective
 Analyzed three raw drive images from a simulated intrusion to find a hidden partition, recover deleted files and regain access to a damaged file system.
 
-**SOC case report:** [IR-2026-002](../../04-dfir-endpoint-forensics/ir-2026-002-drive-image-recovery/README.md) covers the same lab as an incident report.
+**SOC case report:** [IR-2026-002](../../04-dfir-endpoint-forensics/ir-2026-002-drive-image-recovery/README.md) covers the same work as an incident report.
 
 ## Environment
 | Item | Detail |
@@ -62,11 +60,11 @@ ls -lR output
 - **Root Cause:** The boot sector could not be used to read the file system. The "possible encryption" message was misleading.
 - **Fix:** Rebuild the boot sector in memory and copy the files out, leaving the image unchanged.
 
-The lab calls this step file carving. Strictly, carving rebuilds files from content signatures without file system metadata (for example with PhotoRec). The original filenames show that this recovery used the repaired file system.
+This step is called file carving. Strictly, carving rebuilds files from content signatures without file system metadata (for example with PhotoRec). The original filenames show that this recovery used the repaired file system.
 
 ## Enterprise Remediation
 - Hash every image (SHA-256) before and after analysis and keep a chain-of-custody record.
-- Work on copies and attach them read-only (`losetup --read-only`, `mount -o ro`). The lab commands above allow writes.
+- Work on copies and attach them read-only (`losetup --read-only`, `mount -o ro`). The commands above allow writes.
 - Cross-check partition layouts with more than one tool.
 - Use sanitization that overwrites data when it must not be recoverable; deletion is not enough.
 

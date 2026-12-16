@@ -4,8 +4,6 @@
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 **Microsoft Security Compliance Toolkit** · **Policy Analyzer**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Compared a Windows Server 2019 host's live security configuration against Microsoft's official security baseline to find drift from the intended hardened state.
 
@@ -20,7 +18,7 @@ Compared a Windows Server 2019 host's live security configuration against Micros
 - Ran `winver` to confirm version **1809 / build 17763**. The baseline template has to match this build, so this step decides which baseline file is valid.
 
 ### Phase 2: Stage the toolkit
-Copied the Security Compliance Toolkit files from the lab media and extracted them in an elevated PowerShell session:
+Copied the Security Compliance Toolkit files from the media and extracted them in an elevated PowerShell session:
 ```powershell
 copy D:\* C:\LABFILES
 cd C:\LABFILES
@@ -42,7 +40,6 @@ C:\LABFILES\PolicyAnalyzer\PolicyAnalyzer_40\PolicyAnalyzer.exe
 | `MinimumPasswordLength` | 14 | 7 | Non-compliant |
 
 **Verdict:** PC10 is **not compliant** with the Microsoft baseline.
-
 
 ## Finding (RCA)
 - **Symptom:** Policy Analyzer flagged many settings in yellow when compared with the baseline.

@@ -4,8 +4,6 @@
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 **TCP/IP** · **HTTP** · **DNS**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Captured live traffic with Wireshark, isolated specific frames with display filters, and rebuilt a TCP and an HTTP conversation to read what a network sniffer exposes.
 
@@ -23,7 +21,7 @@ Captured live traffic with Wireshark, isolated specific frames with display filt
 2. Walked the three panes: Packet List (one row per frame), Packet Details (protocol headers, with Wireshark's own annotations in `[ ]` and interpretations in `( )`) and Packet Bytes (hex plus ASCII).
 3. Applied `http` to find the initial GET from `10.1.16.66` and read the web server address from it, then applied `dns` to confirm the name resolution traffic was captured.
 
-Terminology confirmed by the lab: Ethernet carries **frames** (Layer 2), IP carries **packets** (Layer 3), TCP carries **segments** and UDP carries **datagrams** (Layer 4).
+Terminology confirmed: Ethernet carries **frames** (Layer 2), IP carries **packets** (Layer 3), TCP carries **segments** and UDP carries **datagrams** (Layer 4).
 
 ### Phase 2: Display filters
 Started a second capture against `dvwa.structureality.com` and built each filter by typing, by drop-down completion or with **Analyze > Display Filter Expression**.

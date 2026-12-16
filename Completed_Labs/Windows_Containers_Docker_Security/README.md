@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **PowerShell** · **Nano Server**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Managed Windows Server containers with Docker and PowerShell, inspected each container's isolated OS, users, groups and networking, and applied security best practices before a container would reach production.
 
@@ -50,7 +48,6 @@ docker exec -it TestContainer cmd   # MyFolder still present after stop/start
 exit
 docker stop TestContainer           # stop cleanly to avoid corruption
 ```
-
 
 ## Finding (RCA)
 - **Symptom:** `docker start MyFirstContainer` reported the container but `docker ps -a` immediately showed status **Exited**.

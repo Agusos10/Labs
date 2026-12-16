@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2016-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Nmap**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Simulated an insider threat by scanning a legacy server in the Server subnet from the Client subnet. The scan showed missing network segmentation and an end-of-life operating system.
 
@@ -34,9 +32,8 @@ grep OS server-scan.nmap
 - **Many open service ports** were reachable, with version banners, from a standard client subnet, which means no firewall sits between Clients and Servers.
 - **OS: Windows Server 2016.** Mainstream support ended Jan 11, 2022; security updates end Jan 12, 2027 (EOSL).
 
-
 ## Finding (RCA)
-- **Symptom:** The lab's validation check reported *"Kali is not connected to the Client network"* after switching networks.
+- **Symptom:** The validation check reported *"Kali is not connected to the Client network"* after switching networks.
 - **Investigation:** Checked `ip a s eth0`; the interface had to be on `vLAN_CLIENTS` and the DHCP lease renewed before the address came from the client range.
 - **Root Cause:** The virtual NIC assignment and the DHCP lease have to change together; changing the NIC without renewing the lease leaves the host on its old subnet.
 - **Fix:** Confirmed the NIC was on vLAN_CLIENTS, ran `dhclient -r && dhclient`, confirmed the client-subnet IP, then ran the scan.

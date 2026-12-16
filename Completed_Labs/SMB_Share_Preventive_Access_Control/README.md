@@ -3,8 +3,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Active Directory** · **SMB / NTFS Permissions** · **Server Manager**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 An admin-only `TOOLS` share on domain controller DC10 was readable by standard users. Proved the exposure, removed it with a preventive access control, and verified that admins kept access.
 
@@ -38,7 +36,6 @@ An admin-only `TOOLS` share on domain controller DC10 was readable by standard u
 |------|--------|
 | Sam → `\\10.1.16.1\TOOLS` | Network Error, access blocked ✅ |
 | Jaime (LocalAdmin) → `\\10.1.16.1\TOOLS` | Access granted ✅ |
-
 
 ## Finding (RCA)
 - **Symptom:** A non-admin domain user could browse an admin-only share.

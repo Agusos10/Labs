@@ -3,12 +3,10 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **Wazuh** · **Hydra** · **Windows Server 2019** · **MITRE ATT&CK**
 
-> Guided **attack simulation + detection** lab, completed in an isolated virtualized CompTIA Security+ lab environment using the default Wazuh rule set.
-
 ## Scenario & Objective
 Simulated password guessing, administrative share access and event log clearing against a domain controller, then located the resulting Wazuh alerts to exercise the detection phase of incident response.
 
-**SOC case report:** [IR-2026-001](../../01-alert-triage-and-siem/ir-2026-001-wazuh-password-guessing/README.md) covers the same lab as an incident report.
+**SOC case report:** [IR-2026-001](../../01-alert-triage-and-siem/ir-2026-001-wazuh-password-guessing/README.md) covers the same work as an incident report.
 
 ## Environment
 | Host | OS | Role |
@@ -20,7 +18,7 @@ Simulated password guessing, administrative share access and event log clearing 
 ## Execution Methodology
 
 ### Phase 1: Password guessing over RDP
-Built a wordlist with the lab password planted at line 57, so the attack was guaranteed to succeed, then ran Hydra against the domain `administrator` account.
+Built a wordlist with the password planted at line 57, so the attack was guaranteed to succeed, then ran Hydra against the domain `administrator` account.
 
 ```bash
 sed '57i\REDACTED_LAB_PASSWORD' /usr/share/seclists/Passwords/500-worst-passwords.txt > passlist.txt

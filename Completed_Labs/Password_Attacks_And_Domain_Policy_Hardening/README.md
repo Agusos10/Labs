@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Hydra** · **John the Ripper** · **PowerShell / Active Directory** · **NIST SP 800-63B**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 After a wave of account breaches, demonstrated three password attacks (spraying, dictionary, brute force) to show how weak passwords fall, then hardened the domain password and lockout policy against them, informed by NIST SP 800-63B.
 
@@ -60,7 +58,6 @@ Set-ADDefaultDomainPasswordPolicy -Identity structureality -MinPasswordAge 3.00:
 | LockoutThreshold | 0 (never) | 3 |
 | LockoutDuration | 15 min | 15 min |
 | MaxPasswordAge | 42 days | 365 days |
-
 
 ## Finding (RCA)
 - **Symptom:** The `HR` share was reachable by multiple accounts and many hashes cracked instantly.

@@ -1,15 +1,14 @@
-# IR-2026-002: Hidden Partition, Deleted Files and Damaged Drive Image (Lab Dataset)
+# IR-2026-002: Hidden Partition, Deleted Files and Damaged Drive Image
 
 The Sleuth Kit · TestDisk · Kali Linux
 
-## 1. Document Control & Lab Attribution
+## 1. Document Control
 
 | Document ID | Version | Date (UTC) | Analyst | TLP | Frameworks |
 |---|---|---|---|---|---|
 | IR-2026-002 | v1.0 | 2026-12-08 | SOC Analyst Candidate | TLP:CLEAR | NIST SP 800-61r3 · SANS PICERL · MITRE ATT&CK v20.1 |
 
-**Environment:** Guided analysis of pre-captured public test images in a virtualized CompTIA Security+ lab. This was not a real incident.
-**Source:** [Digital Forensics Tool Testing](http://dftt.sourceforge.net/) images, used in the CompTIA Security+ lab "Performing Digital Forensics". Challenge answers withheld per platform rules.
+**Source:** [Digital Forensics Tool Testing](http://dftt.sourceforge.net/) images.
 
 ## 2. Executive Summary (BLUF)
 
@@ -22,9 +21,9 @@ Analysis of three drive images from a simulated intrusion recovered a hidden log
 
 | Source | Host / Sensor | Channel / Artifact path | Collection & integrity |
 |---|---|---|---|
-| Disk image | KALI | `ext-part-test-2.dd` | Provided on lab media; not hashed (EG-01) |
-| Disk image | KALI | `7-ntfs-undel.dd` | Provided on lab media; not hashed (EG-01) |
-| Disk image | KALI | `11-carve-fat.dd` | Provided on lab media; not hashed (EG-01) |
+| Disk image | KALI | `ext-part-test-2.dd` | Provided with the images; not hashed (EG-01) |
+| Disk image | KALI | `7-ntfs-undel.dd` | Provided with the images; not hashed (EG-01) |
+| Disk image | KALI | `11-carve-fat.dd` | Provided with the images; not hashed (EG-01) |
 
 ## 4. Hypothesis Evaluation & Deconfliction
 
@@ -32,7 +31,7 @@ Analysis of three drive images from a simulated intrusion recovered a hidden log
 |---|---|---|---|---|
 | H-1 | An intruder hid or destroyed data on these drives | `testdisk` lists one entry more than `fdisk`; `tsk_recover` restores 8 deleted files; TestDisk rebuilt boot sector differs from the current one | The hidden drive listing holds only a marker file; no recovered artifact reviewed names an actor or action | Low |
 | H-2 | Benign cause: unused space, routine deletion or accidental corruption | No timestamps or logs link the deletions or damage to the intrusion | Unused space is ruled out for image 1: `fsstat -o 262143` reads a file system there. Deletion and damage are not ruled out | Low |
-| H-3 | Image 1 has a corrupted partition table, the lab text's reading of the `fsstat` error | `fsstat -f fat16` without an offset reports an invalid magic value | `fdisk` and `mmls` parse the same table, and `fsstat` succeeds with `-o 262143` | Refuted |
+| H-3 | Image 1 has a corrupted partition table, the scenario text's reading of the `fsstat` error | `fsstat -f fat16` without an offset reports an invalid magic value | `fdisk` and `mmls` parse the same table, and `fsstat` succeeds with `-o 262143` | Refuted |
 
 > [!NOTE]
 > **Decisive deconfliction check:** Re-running `fsstat` at the sector offset reported by `mmls` read the file system, so the earlier error came from the missing offset.
@@ -43,7 +42,7 @@ Absolute times were not recorded (EG-02). Rows are in analysis order; the intrud
 
 | UTC Timestamp | Partition | Host / Source | Event ID / Artifact | Activity | ATT&CK / Phase |
 |---|---|---|---|---|---|
-| Not recorded (1) | Detection Anchor | Incident response team | Lab scenario | Investigation stalled; drive images handed over for analysis | NIST CSF 2.0 Detect (DE.AE) |
+| Not recorded (1) | Detection Anchor | Incident response team | Scenario | Investigation stalled; drive images handed over for analysis | NIST CSF 2.0 Detect (DE.AE) |
 | Not recorded (2) | Post-Incident | KALI | `ext-part-test-2.dd` | Found and mounted the hidden logical drive | NIST CSF 2.0 Respond (RS.AN) |
 | Not recorded (3) | Post-Incident | KALI | `7-ntfs-undel.dd` | Recovered 8 deleted files | NIST CSF 2.0 Respond (RS.AN) |
 | Not recorded (4) | Post-Incident | KALI | `11-carve-fat.dd` | Rebuilt the boot sector in memory and copied out 15 files | NIST CSF 2.0 Respond (RS.AN) |
@@ -91,7 +90,7 @@ Original filenames appear once the boot sector is rebuilt, so this is file syste
 | EG-01 | Were the images unchanged by the analysis? | No hashes taken; images were mounted without read-only options | SHA-256 before and after; `mount -o ro`, `losetup --read-only` |
 | EG-02 | When were files hidden, deleted or damaged? | No file system timeline was built | MFT and directory entry timestamps (`fls -m`, `mactime`) |
 | EG-03 | Who performed the actions? | Test images carry no user, process or logon records | Host event logs and EDR telemetry |
-| EG-04 | Is `SECOND-3.txt` (inode 4) a deleted file, as the lab text states? | Its `istat` output was not saved, and it could not be restored | Saved `istat` and `fls` output for the volume |
+| EG-04 | Is `SECOND-3.txt` (inode 4) a deleted file, as the scenario text states? | Its `istat` output was not saved, and it could not be restored | Saved `istat` and `fls` output for the volume |
 
 ## 8. Defanged IOCs & Artifacts
 

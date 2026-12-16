@@ -3,8 +3,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **md5sum** · **OpenSSL** · **John the Ripper** · **OPSWAT MetaDefender**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Used hashing to verify file integrity, checked a suspicious binary against a threat-intel service by hash, and demonstrated how salting raises the cost of brute-force password cracking by orders of magnitude.
 
@@ -54,7 +52,6 @@ john -incremental salt-secret-hash.txt             # ~814,506,250 s (~25.8 years
 | Unsalted MD5 | < 10 seconds |
 | Salted, salt known to attacker | < 10 seconds |
 | Salted, salt unknown (4-char) | ~25.8 years |
-
 
 ## Finding (RCA)
 - **Symptom:** A salted hash cracked just as fast as an unsalted one.

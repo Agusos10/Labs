@@ -4,8 +4,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Sysinternals NotMyFault** · **SHA-256**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Tested Windows' built-in corrective control for misbehaving code, then built a custom corrective control that detects unauthorized file changes with SHA-256 hashes and restores the file to its known-good state.
 
@@ -52,7 +50,6 @@ if ((Get-FileHash ./notes.txt -Algorithm SHA256).Hash -ne (Get-Content ./hash.tx
 |------|-------------------|
 | Clean file | The file is correct. No corrective action needed. |
 | After `echo blah >> notes.txt` | The file has changed. Corrective action initiated. (file restored) |
-
 
 ## Finding (RCA)
 - **Symptom:** Running NotMyFault opened a Command Prompt that closed immediately, and no crash happened.

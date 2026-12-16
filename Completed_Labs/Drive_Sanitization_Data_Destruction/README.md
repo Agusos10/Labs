@@ -3,8 +3,6 @@
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 **fdisk** · **shred** · **dd** · **TestDisk**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Demonstrated why deletion and formatting do not destroy data, and which methods actually do, by attempting recovery after each sanitization technique.
 
@@ -36,7 +34,6 @@ cp -r /usr/share/seclists/* /mnt/SalesStorage/
 fdisk /dev/sdb     # p/v -> no partition table remains after dd
 testdisk /dev/sdb  # Analyse -> no partitions found
 ```
-
 
 ## Finding (RCA)
 - **Symptom:** `rm` and even a format left data (or structure) recoverable with TestDisk.

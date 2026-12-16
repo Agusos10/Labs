@@ -3,8 +3,6 @@
 ![Windows Server](https://img.shields.io/badge/Windows_Server_2019-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 **Event Viewer** · **Local Security Policy** · **NTFS SACL**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment.
-
 ## Scenario & Objective
 Folder deletions on a Windows Server 2019 host were leaving no trace. Configured object access auditing so every deletion produces a Security log record that names the user and the object.
 
@@ -35,7 +33,6 @@ The global switch alone does not log file activity; each object also needs an au
 |----------|---------|---------------|
 | **4660** | An object was deleted | Confirms a deletion, but **does not name the object** |
 | **4663** | An attempt was made to access an object | `Object Name: C:\LABFILES\pcaps` plus the acting account |
-
 
 ## Finding (RCA)
 - **Symptom:** A folder was deleted, but the Security log held no record of it.

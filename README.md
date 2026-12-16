@@ -20,7 +20,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 | If you're hiring for… | Start with |
 |---|---|
 | **SOC Analyst** | [Wazuh Detection](./Completed_Labs/Wazuh_Logon_Attack_And_Log_Clearing_Detection) · [Insider RCA](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering) · [Windows Event Forwarding](./Completed_Labs/Centralized_Logging_Windows_Event_Forwarding) · [IR Case Reports](#cases) |
-| **Cloud Security** | [AWS IAM Least Privilege](./Completed_Labs/Nextwork_AWS_IAM_Cloud_Security) · [AWS KMS Encryption](./Completed_Labs/Nextwork_AWS_KMS_DynamoDB_Encryption) |
+| **Cloud Security** | [AWS IAM Least Privilege](./Completed_Labs/AWS_IAM_Cloud_Security) · [AWS KMS Encryption](./Completed_Labs/AWS_KMS_DynamoDB_Encryption) |
 | **Systems / Security Admin** | [AD Group Policy](./Completed_Labs/Active_Directory_Group_Policy_Management) · [Firewall Hardening](./Completed_Labs/Windows_Defender_Firewall_Hardening) · [Gap Analysis](./Completed_Labs/Windows_Server_2019_Gap_Analysis) · [Backup & VSS](./Completed_Labs/Windows_Backup_And_Volume_Shadow_Copy) |
 | **Pentest / Red Team** | [SQL Injection](./Completed_Labs/SQL_Injection_Exploitation_And_Log_Investigation) · [Spear Phishing](./Completed_Labs/Spear_Phishing_Payload_Social_Engineering_Toolkit) · [Meterpreter Post-Exploitation](./Completed_Labs/Reverse_Shell_Post_Exploitation_Meterpreter) · [External Nmap Scan](./Completed_Labs/External_Attack_Surface_Nmap_Scan) |
 
@@ -31,8 +31,8 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 
 | Lab | What it shows | Stack |
 |---|---|---|
-| [AWS IAM: Least-Privilege Access for EC2](./Completed_Labs/Nextwork_AWS_IAM_Cloud_Security) | Tag-conditioned IAM policy lets an intern manage dev EC2 but blocks production. | AWS IAM, EC2 |
-| [AWS KMS: Customer-Managed Key for DynamoDB](./Completed_Labs/Nextwork_AWS_KMS_DynamoDB_Encryption) | Full DynamoDB access is denied `kms:Decrypt` until the key policy names the user. | AWS KMS, DynamoDB, IAM |
+| [AWS IAM: Least-Privilege Access for EC2](./Completed_Labs/AWS_IAM_Cloud_Security) | Tag-conditioned IAM policy lets an intern manage dev EC2 but blocks production. | AWS IAM, EC2 |
+| [AWS KMS: Customer-Managed Key for DynamoDB](./Completed_Labs/AWS_KMS_DynamoDB_Encryption) | Full DynamoDB access is denied `kms:Decrypt` until the key policy names the user. | AWS KMS, DynamoDB, IAM |
 
 <a id="detection"></a>
 ## 📡 Detection, Logging & SOC
@@ -115,7 +115,7 @@ Cloud · Detection & SOC · Forensics · Offensive · Hardening · Identity
 <a id="cases"></a>
 ## 🗂️ Incident Case Reports
 
-Full BLUF-style incident reports built from lab investigations.
+Full BLUF-style incident reports.
 
 | Case | Title | Track |
 |---|---|---|
@@ -127,7 +127,7 @@ Full BLUF-style incident reports built from lab investigations.
 <a id="by-tool"></a>
 ## 🧰 Find by Tool
 
-- **AWS:** [IAM](./Completed_Labs/Nextwork_AWS_IAM_Cloud_Security) · [KMS](./Completed_Labs/Nextwork_AWS_KMS_DynamoDB_Encryption)
+- **AWS:** [IAM](./Completed_Labs/AWS_IAM_Cloud_Security) · [KMS](./Completed_Labs/AWS_KMS_DynamoDB_Encryption)
 - **Wazuh:** [Logon Attacks](./Completed_Labs/Wazuh_Logon_Attack_And_Log_Clearing_Detection) · [Insider RCA](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering)
 - **Wireshark:** [Sniffing](./Completed_Labs/Network_Sniffing_Wireshark_Display_Filters) · [IPsec VPN](./Completed_Labs/IPsec_VPN_Tunnel_Wireshark_Verification) · [Insider RCA](./Completed_Labs/Root_Cause_Analysis_Insider_Audit_Tampering)
 - **Nmap:** [External](./Completed_Labs/External_Attack_Surface_Nmap_Scan) · [Guest Network](./Completed_Labs/Guest_Network_Attack_Surface_Scan) · [Internal](./Completed_Labs/Internal_Network_Segmentation_Assessment)
@@ -145,7 +145,7 @@ Full BLUF-style incident reports built from lab investigations.
 
 ```
 Labs/
-├── Completed_Labs/              # Course & certification labs (CompTIA, WGU, NextWork)
+├── Completed_Labs/              # Lab write-ups
 │   └── <Lab_Name>/README.md     # Objective · methodology · RCA · remediation
 ├── 01-alert-triage-and-siem/    # IR case reports (SIEM investigations)
 └── 04-dfir-endpoint-forensics/  # IR case reports (forensics)

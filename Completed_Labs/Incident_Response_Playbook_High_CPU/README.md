@@ -4,12 +4,10 @@
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 **Task Manager** · **MetaDefender** · **Samba**
 
-> Guided lab, completed in a virtualized CompTIA Security+ lab environment. The "rogue" process is a simulation launched from a lab script, not a real incident.
-
 ## Scenario & Objective
 The SIEM reported PC10's CPU at or near 100% while the SOAR platform was offline after a failed reconfiguration and update. Worked a pre-written high-CPU playbook by hand: identify, terminate, hash, look up, attribute and quarantine the offending file.
 
-**SOC case report:** [IR-2026-004](../../01-alert-triage-and-siem/ir-2026-004-high-cpu-playbook/README.md) covers the same lab with a hypothesis matrix, timeline and evidence gaps.
+**SOC case report:** [IR-2026-004](../../01-alert-triage-and-siem/ir-2026-004-high-cpu-playbook/README.md) covers the same work with a hypothesis matrix, timeline and evidence gaps.
 
 ## Environment
 | Host | OS | Role |
@@ -34,7 +32,7 @@ Right-clicked `HeavyLoad` and selected **End Task**. No instance remained.
 cd c:; Get-ChildItem -Path "C:\" -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "HeavyLoad.exe" }
 Get-FileHash -Path "c:\Users\HeavyLoad.exe" -Algorithm SHA256 > c:\Users\HeavyLoad-Hash.txt
 ```
-The file under `C:\Users` is a lab-made copy of JAM Software's HeavyLoad stress tool, installed in `C:\Program Files\JAM Software\HeavyLoad`.
+The file under `C:\Users` is a copy of JAM Software's HeavyLoad stress tool, installed in `C:\Program Files\JAM Software\HeavyLoad`.
 
 ### Step 4: Online hash lookup
 Searched the SHA-256 on MetaDefender. The file was unknown or not known to be malware, which does not prove it is safe. Looking up a hash avoids uploading the file.
@@ -65,12 +63,12 @@ net use z: /delete
 unzip -t HeavyLoad.zip
 ```
 
-**Not covered here:** the playbook's last two steps (remove the file, file an incident report to the SOC) are not in the recorded lab notes, so they are not claimed.
+**Not covered here:** the playbook's last two steps (remove the file, file an incident report to the SOC) are not in the recorded notes, so they are not claimed.
 
 ## Finding (RCA): Sustained high CPU on PC10
 - **Symptom:** SIEM reported CPU at or near 100%; SOAR could not respond.
 - **Investigation:** Task Manager, file search, SHA-256 hash, MetaDefender lookup and file ownership.
-- **Root Cause:** The lab script launched `HeavyLoad`, a stress-testing tool, from a copy in `C:\Users` owned by `Guest`.
+- **Root Cause:** The script launched `HeavyLoad`, a stress-testing tool, from a copy in `C:\Users` owned by `Guest`.
 - **Fix:** Terminated the process and quarantined a copy of the file. Removal was not recorded.
 
 ## Enterprise Remediation

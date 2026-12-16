@@ -1,15 +1,12 @@
-# IR-2026-003: Insider Credential Capture and Audit Policy Tampering on a Domain Controller (Lab Scenario)
+# IR-2026-003: Insider Credential Capture and Audit Policy Tampering on a Domain Controller
 
 Wazuh · Windows Event Viewer · OPNsense · Wireshark · Kali Linux
 
-## 1. Document Control & Lab Attribution
+## 1. Document Control
 
 | Document ID | Version | Date (UTC) | Analyst | TLP | Frameworks |
 |---|---|---|---|---|---|
 | IR-2026-003 | v1.0 | 2026-12-09 | SOC Analyst Candidate | TLP:CLEAR | NIST SP 800-61r3 · SANS PICERL · MITRE ATT&CK v20.1 |
-
-**Environment:** Guided investigation of a simulated exploitation in a virtualized CompTIA Security+ lab. The scenario was recorded on 2023-03-31 and the analyst investigated it as a current event. This was not a real incident.
-**Source:** CompTIA Security+ lab "Performing Root Cause Analysis" (course lab environment, no public landing page). Challenge answers and lab credentials withheld per platform rules.
 
 ## 2. Executive Summary (BLUF)
 
@@ -20,7 +17,7 @@ At 00:56 UTC on 2023-04-01, Wazuh rule 60112 reported that auditing was removed 
 
 ## 3. Environment & Telemetry Examined
 
-Lab hosts log in Pacific local time. All times below are UTC, converted with the lab's stated offset of 7 hours (local = UTC − 7).
+Hosts log in Pacific local time. All times below are UTC, converted with the stated offset of 7 hours (local = UTC − 7).
 
 | Source | Host / Sensor | Channel / Artifact path | Collection & integrity |
 |---|---|---|---|
@@ -30,7 +27,7 @@ Lab hosts log in Pacific local time. All times below are UTC, converted with the
 | Mailbox and file system | PC10 | Thunderbird inbox, `C:\Users\jaime\Downloads\proxyset.bat`, Firefox Connection Settings | Read in place; not hashed (EG-07) |
 | Firewall log | ROUTER-BORDER (OPNsense) | Firewall > Log Files > Live View (`__timestamp__`, `src`, `dst`, `dstport`, `label`) | Read in place; not exported |
 | Script and packet capture | MS10 | `C:\HR\proxy.ps1`, `C:\Users\dylan\Documents\juiceshop.pcapng` (1491 packets) | Opened in place under the administrator account; not hashed (EG-07) |
-| Badge, schedule and video records | Facilities | Described in the lab scenario text | Not examined directly; narrative only (EG-05) |
+| Badge, schedule and video records | Facilities | Described in the scenario text | Not examined directly; narrative only (EG-05) |
 
 ## 4. Hypothesis Evaluation & Deconfliction
 
@@ -97,7 +94,7 @@ jaime
 
 Rule 92653 shows `structureality\jaime` logging on over Remote Desktop from 10.1.16.2, which is MS10. Normal practice is for `jaime` to manage domain controllers at the keyboard, and `jaime`'s workstation is PC10. The alert carries record ID 17464.
 
-![Wazuh Security events listing rule 92653 RDP logons for structureality\jaime from 10.1.16.2 at 17:55:26 lab time, rule 92652 NTLM logon flagged as possible pass-the-hash at 17:55:25, and rule 60104 at 17:55:29](./assets/wazuh-rdp-ntlm-alerts.png)
+![Wazuh Security events listing rule 92653 RDP logons for structureality\jaime from 10.1.16.2 at 17:55:26 local time, rule 92652 NTLM logon flagged as possible pass-the-hash at 17:55:25, and rule 60104 at 17:55:29](./assets/wazuh-rdp-ntlm-alerts.png)
 
 ### 6.2 Confirmation on DC10
 ```text
@@ -106,10 +103,10 @@ auditpol /get /category:*
 
 The audit policy shows No Auditing. In Event Viewer (Security), searching for record 17526 returned an event 4719, the last of a series that triggered the Wazuh alerts. Searching for record 17464 returned a 4624 with Logon Type 10 (RemoteInteractive), which is Remote Desktop.
 
-![DC10 Event Viewer showing event 4624 with Logon Type 10, logged 5:55:25 PM lab time](./assets/dc10-event-4624-logon-type-10.png)
+![DC10 Event Viewer showing event 4624 with Logon Type 10, logged 5:55:25 PM local time](./assets/dc10-event-4624-logon-type-10.png)
 
 ### 6.3 Pivot to MS10
-Searched the MS10 Security log for `5:55`, then for `jaime`. The match is event 4648 (a logon with explicit credentials), and its Account Name field names `dylan` as the initiator, a standard HR user. A 4624 (record 4176) shows `dylan` logged on at 17:48:14 lab time, which is 00:48:14 UTC. The lab text reports the badge entry at 17:32 and video footage of `dylan` at the data center entrance.
+Searched the MS10 Security log for `5:55`, then for `jaime`. The match is event 4648 (a logon with explicit credentials), and its Account Name field names `dylan` as the initiator, a standard HR user. A 4624 (record 4176) shows `dylan` logged on at 17:48:14 local time, which is 00:48:14 UTC. The scenario text reports the badge entry at 17:32 and video footage of `dylan` at the data center entrance.
 
 ### 6.4 Credential theft path on PC10
 `jaime`'s mailbox held one message, "Grab you free juice!", with a "System Update" link and a link to the Juice Shop site.
@@ -146,7 +143,7 @@ dst             203.0.113.228
 dstport         80
 ```
 
-The destination port is 80, so the session was plaintext. The firewall logs UTC, so 2023-04-01T00:54:25 is 17:54:25 lab time and fits the timeline.
+The destination port is 80, so the session was plaintext. The firewall logs UTC, so 2023-04-01T00:54:25 is 17:54:25 local time and fits the timeline.
 
 ![OPNsense detailed rule info showing a pass event from 10.1.16.2 to 203[.]0[.]113[.]228 on port 80 at 2023-04-01T00:54:25](./assets/opnsense-ms10-to-juiceshop-pass.png)
 
@@ -177,14 +174,14 @@ This is the credential used for the RDP session on DC10. The password in the scr
 
 | Gap ID | Question not answered | Technical cause | Data source / control to close it |
 |---|---|---|---|
-| EG-01 | Who sent the phishing email, and was the sender spoofed? | Message headers were not examined; the lab text assumes `dylan` sent it | Full headers (SPF, DKIM, DMARC), mail gateway logs |
+| EG-01 | Who sent the phishing email, and was the sender spoofed? | Message headers were not examined; the scenario text assumes `dylan` sent it | Full headers (SPF, DKIM, DMARC), mail gateway logs |
 | EG-02 | When was the email delivered and the script run? | No timestamps were recorded for PC10 | Mail server logs, PC10 process and file creation times |
-| EG-03 | What did `dylan` do on DC10 after auditing was removed? | Auditing was off, so the Security log has no record; the lab says this is unanswered | EDR telemetry, network flow data, off-host log forwarding |
+| EG-03 | What did `dylan` do on DC10 after auditing was removed? | Auditing was off, so the Security log has no record; the scenario says this is unanswered | EDR telemetry, network flow data, off-host log forwarding |
 | EG-04 | Is 10.1.24.142 a real host, and does the lure link match the file on PC10? | Ping is unreliable; the link ends in `newproxy.bat` while the file on disk is `proxyset.bat` | Port scan, DHCP and ARP history, a download record from the browser |
-| EG-05 | Were the badge and video records accurate, and when did each responder step happen? | These records are lab narrative text; no time was recorded for analyst actions | Facilities exports, case-management timestamps |
+| EG-05 | Were the badge and video records accurate, and when did each responder step happen? | These records are narrative text; no time was recorded for analyst actions | Facilities exports, case-management timestamps |
 | EG-06 | Was pass-the-hash used in addition to the cleartext password? | Rule 92652 was not investigated; the logon type for the `dylan` session on MS10 was not captured | LSASS and NTLM telemetry, the 4624 detail fields for each logon |
 | EG-07 | Were the artifacts unchanged by the analysis? | No hashes were taken, and files were opened live | SHA-256 before analysis, read-only copies, evidence log |
-| EG-08 | Why do the sources show 17:55:25, 17:55:26 and 17:55:28? | The lab-recorded RDP time is 17:55:28; Event Viewer and Wazuh show earlier values; not reconciled | Source clock sync status, Wazuh `@timestamp` versus the `systemTime` field |
+| EG-08 | Why do the sources show 17:55:25, 17:55:26 and 17:55:28? | The recorded RDP time is 17:55:28; Event Viewer and Wazuh show earlier values; not reconciled | Source clock sync status, Wazuh `@timestamp` versus the `systemTime` field |
 
 ## 8. Defanged IOCs & Artifacts
 
@@ -198,7 +195,7 @@ This is the credential used for the RDP session on DC10. The password in the scr
 | URL | hxxp://10[.]1[.]24[.]142/newproxy.bat | Link target in the phishing email (6.4) | Not checked |
 | IPv4 (internal) | 10[.]1[.]16[.]2 | MS10: proxy, sniffer and RDP source; documents lateral movement (6.1, 6.5) | Not checked |
 | IPv4 (internal) | 10[.]1[.]24[.]142 | Host in the lure URL; no ping response (6.4) | Not checked |
-| Email | jaime[@]structureality[.]com | Lab victim account whose credentials were exposed (6.6) | Not checked |
+| Email | jaime[@]structureality[.]com | Victim account whose credentials were exposed (6.6) | Not checked |
 | File name | `proxyset.bat` (`C:\Users\jaime\Downloads`) | Script that set the Firefox proxy (6.4) | Hash not computed (EG-07) |
 | File name | `proxy.ps1` (`C:\HR`) | PowerShell script on MS10 (6.6) | Hash not computed (EG-07) |
 | File name | `juiceshop.pcapng` (`C:\Users\dylan\Documents`) | Capture that holds the credentials (6.6) | Hash not computed (EG-07) |
